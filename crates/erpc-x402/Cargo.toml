@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "erpc-x402"
+description = "x402 payment client (EIP-3009) for the erpc CLI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = true
+
+[dependencies]
+base64.workspace = true
+erpc-wallet.workspace = true
+getrandom.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

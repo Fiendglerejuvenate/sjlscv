@@ -1,0 +1,42 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Cloudflare Worker serving https://install.erpc.global
+# Deploy from the `release` environment only (installer-worker.yml). The
+# Cloudflare account/zone are bound at deploy time through wrangler's
+# CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN environment, never committed.
+
+name = "erpc-installer"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+# The Sentry SDK requires Node.js compatibility (AsyncLocalStorage, which it
+# keeps each request's scope in, among others). It reads its SENTRY_*
+# settings from the env object, not process.env. src/sentry.ts pins the ones
+# that change where reports go, what they hold, or whether tracing runs
+# (DSN, tunnel, debug, sampling, trace lifecycle); it still takes
+# SENTRY_ENVIRONMENT, SENTRY_NAME, SENTRY_RELEASE and CF_VERSION_METADATA
+# from the env when they are set, and none of them is. Vars and secrets are
+# kept out of process.env: nothing here reads it.
+compatibility_flags = ["nodejs_compat", "nodejs_compat_do_not_populate_process_env"]
+workers_dev = false
+
+routes = [
+  { pattern = "install.erpc.global", custom_domain = true },
+]
+
+[vars]
+# GitHub Releases is the only source of the installers this worker serves;
+# see src/index.ts.
+GITHUB_REPO = "elsoul/erpc-cli"
+# LATEST_RELEASE and LATEST_RELEASE_SOURCE are selected by installer-worker.yml
+# using its workflow token and supplied to wrangler at deployment.
+
+[observability]
+enabled = true
+
+# Install counts (src/index.ts, recordInstall). Analytics Engine creates the
+# dataset on the first write; its columns are in docs/install-counts.md.
+[[analytics_engine_datasets]]
+binding = "INSTALLS"
+dataset = "erpc_installs"

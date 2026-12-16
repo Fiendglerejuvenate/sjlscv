@@ -1,0 +1,110 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+# `erpc worker` 自身のメッセージ：アプリの特定、check、init、list。
+
+account_facts_not_saved = "環境 {env} は ERPC のアカウントに保管されています。そのサーバー情報は erpc.toml に書きません"
+[chain]
+unknown = "erpc worker のテンプレートがあるチェーンは {chains} です"
+
+[env]
+none = "`erpc worker deploy{scope}` で追加できます"
+
+[find]
+no_file = "{path} がありません"
+no_cwd = "カレントディレクトリを読み込めませんでした：{error}"
+no_manifest = "{dir} とその上位のディレクトリに {file} がありません"
+no_app_here = "このディレクトリにはアプリがありません。`erpc worker init` で作成できます"
+init_or_dir = "`erpc worker init` でアプリを作成するか、--dir <アプリのディレクトリ> を指定してください"
+unknown = "{name} という名前のアプリは erpc に登録されていません"
+unknown_hint = "登録済みのアプリは `erpc worker list` で確認できます。ほかのアプリは --dir <ディレクトリ> で指定してください"
+unreadable = "{name} は登録されていますが、その erpc.toml を今のままでは読めません：{path}"
+ambiguous = "{name} という名前のアプリが複数あります：{dirs}"
+ambiguous_hint = "どのアプリかを --dir <ディレクトリ> で指定してください"
+which = "どのアプリですか？このディレクトリとその上位のディレクトリに {file} がありません"
+none_known = "{dir} とその上位のディレクトリに {file} がなく、このマシンで erpc に登録されたアプリもまだありません"
+none_known_hint = "`erpc worker init` でアプリを作成するか、お持ちのアプリを `erpc worker import` で取り込んでください"
+none_readable = "{dir} とその上位のディレクトリに {file} がなく、このマシンで erpc に登録されたアプリにも、読める erpc.toml を持つものがありません"
+none_readable_hint = "`erpc worker init` でアプリを作成してください。登録済みのアプリは `erpc worker list` で確認できます"
+
+[manifest]
+fix = "{file} を修正して `erpc worker check{dir_scope}` を実行してください"
+
+[check]
+ready = "{name} の準備ができました"
+deploy_needs = "このマシンからデプロイする前に：{what}"
+no_pubkey = "（公開鍵が未設定）"
+no_server = "（サーバーはまだありません）"
+in_1password = "サーバー情報は 1Password に保管"
+in_account = "サーバー情報は ERPC のアカウントに保管"
+build = "{command}  → {bin}（{target} 向け）"
+prebuilt = "{prebuilt} をそのまま配置  → {target} 向けの {bin}"
+prebuilt_drawn = "{prebuilt} をそのまま配置  → {bin}"
+no_wallet = "なし。`erpc worker key new{dir_scope}` で作成できます"
+no_env = "まだありません。`erpc worker deploy{scope}` で追加できます"
+env_in_1password = "{name}：サーバー情報は 1Password に保管（保管庫 {vault}）  サービス {service}"
+env_in_account = "{name}：サーバー情報は ERPC のアカウントに保管  サービス {service}"
+env = "{name}：{host}{resource}  サービス {service}"
+hourly = "、時間課金"
+keystore_missing = "{at} は {reference} ですが、このマシンのキーストアにはありません。別のマシンで保管されたものです。このマシンで保管し直すか、そのマシンのキーストアのディレクトリ全体とパスフレーズを持ってきてください"
+keystore_unread = "{at} は {reference} ですが、このマシンのキーストアを確認できませんでした：{error}"
+var_credential = "vars.{name} の値に認証情報が含まれています（{what}）。[vars] は書かれたとおりにサーバーとリポジトリへ渡ります。`erpc worker secret put {name}{dir_scope}` で保管し、[vars] からは削除してください"
+
+[check.problems]
+other = "{path}：問題が {n} 件あります"
+
+[check.credential]
+url_userinfo = "ホスト名の前にパスワードやトークンを含む URL"
+private_key = "秘密鍵"
+authorization = "Authorization ヘッダーの値：Bearer または Basic"
+jwt = "JSON Web Token"
+token = "サービスのトークン（形式から判定）"
+parameter = "パラメーターとして渡すキー・トークン・パスワード"
+wallet_key = "ウォレットの鍵（base58 の 64 バイト、またはキーペアの数値列）"
+phrase = "リカバリーフレーズの形をした単語の並び"
+url_path = "URL のパスに含まれるキー"
+
+[init]
+what = "何を作成しますか"
+making = "{template} から {name} を作成しています"
+at = "場所：{dir}"
+nothing_made = "何も作成していません"
+done = "完了"
+pick_another = "別の --name を指定するか、--into で別のディレクトリを指定してください"
+funds = "このアプリは、ウォレットに SOL が入ると実際の資金で取引します。保証は一切ありません。失っても困らない額だけを入金してください。鍵が暗号化されずにファイルへ書き込まれることはありません。`erpc worker key new{dir_scope}` で 1Password、キーチェーン、または erpc の暗号化キーストアに保管します。"
+ready = "鍵もシークレットも回線も要りません。まずここで動かし、次にデプロイしてください。新しい時間課金サーバーは、起動の前に料金を表示して確認します。"
+unlisted = "`erpc worker list` には表示されません：{error}"
+bad_name = "`{name}` はアプリ名に使えません。英小文字・数字・単独のハイフンからなる 1〜32 文字で、英字で始めてください"
+nothing_called = "{chain} には `{asked}` という作成対象がありません。{kinds} か、テンプレート {ids} を選んでください"
+or = "または"
+no_templates = "この erpc には {chain} のテンプレートがありません"
+
+[init.made]
+other = "{template} から {name} を作成しました（ファイル {n} 個）"
+
+[init.made_in]
+other = "{template} から {name} を {dir} に作成しました（ファイル {n} 個）。"
+
+[init.git]
+made = "新しい git リポジトリにしました。"
+skipped = "git リポジトリは作成していません（{why}）。"
+failed = "git リポジトリを作成できませんでした：{why}"
+failed_drawn = "git リポジトリを作成できませんでした：{why}"
+not_installed = "git がインストールされていません"
+inside = "すでに git リポジトリの中にあります"
+
+[list]
+none = "このマシンにはまだアプリがありません。`erpc worker init` で作成できます。"
+none_drawn = "このマシンにはまだアプリがありません。"
+not_deployed = "未デプロイ"
+deployed = "デプロイ先：{envs}"
+gone = "（そこにはもう erpc.toml がありません）"
+gone_drawn = "{name}：{dir} にもう erpc.toml がありません"
+pruned = "erpc.toml が無くなったアプリ {count} 件を一覧から外しました"
+prune_hint = "`erpc worker list --prune` で erpc.toml が無くなったアプリを一覧から外せます（ほかには何も変更しません）"
+invalid = "（erpc.toml に問題があります。`erpc worker check{dir_scope}`）"
+invalid_drawn = "{name}：erpc.toml に問題があります"
+in_vault = "{name}  ·  環境 {env} は 1Password にあり、このマシンにアプリはありません（引き継ぐにはアプリを clone してください）"
+in_vault_heading = "1Password にあり、このマシンにアプリがないもの（引き継ぐにはアプリを clone してください）："
+vault_unread = "（保管庫 {vault}：{error}）"

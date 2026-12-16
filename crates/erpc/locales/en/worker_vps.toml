@@ -1,0 +1,146 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# What erpc says while it finds, starts, waits for and ends the ERPC
+# servers and data lines a worker runs on.
+
+no_session = "there is no session"
+login_hint = "run `erpc login`"
+api_silent = "user-api did not answer: {error}"
+accepted = "--yes answered this: going ahead"
+needs_yes = "this starts something the account pays for by the hour, and nobody is at a terminal to say yes"
+needs_yes_hint = "pass --yes to accept the price it shows (it is paid from ERPC Credit, and refused when the credit does not cover it), or run it at a terminal"
+needs_terminal_hint = "run it at a terminal, where its price is shown and asked"
+no_api_key = "the account has no API key for the shared RPC"
+no_api_key_hint = "the ERPC dashboard makes one"
+keys_refused = "the shared RPC takes none of the account's API keys from this machine ({count} tried)"
+keys_refused_hint = "the keys were tried from this machine, where a key limited to other addresses is refused though it works from those; a key can also have an end date, and the account's RPC plan can have ended: the ERPC dashboard shows both, and makes a new key"
+no_reason = "no reason given"
+
+[login]
+needs_yes = "erpc has not made this server key-only yet: it has to log in once with the server's password, to put your key in and turn password logins off, and nobody is at a terminal to say yes to that"
+needs_yes_hint = "pass --yes to agree to that login (it starts nothing and costs nothing), or run it at a terminal"
+needs_terminal_hint = "run it at a terminal, where the login is shown and asked"
+
+[start]
+again = "an earlier run sent this start and learnt no outcome: sending the same request again, with the same key, and no new one"
+unanswered = "the start may or may not have gone through: {why}"
+answered = "user-api answered HTTP {status}: {reason}"
+not_on_record = "the start's request could not be put on record, so it was not sent: {error}"
+other = "an earlier start of {was} got no answer and is still on record, and this command asks for {now}; nothing was sent, since the earlier one may have gone through and this would buy another"
+in_progress = "this purchase, or another of the account's, is still being made (HTTP {status}: {reason})"
+unrelated = "user-api refused the request sent again (HTTP {status}: {reason}); that says nothing about the earlier one, which may have gone through"
+not_known = "user-api's answer does not say whether it started anything (HTTP {status}: {reason})"
+unmatched = "user-api has a purchase under this request and does not give it to this command (HTTP {status}, IDEMPOTENCY_CONFLICT); nothing was started, and nothing was sent again"
+unnamed = "user-api answered that it started this and did not say which (HTTP {status})"
+other_purchase = "user-api says this request's key belongs to another purchase; nothing was started, and nothing was sent again"
+ended = "user-api says what was bought under this start's key has been ended, and refuses the key from now on: it may have been charged by the hour from its start until it was ended, one hour at the least, which the dashboard shows. erpc takes the request off its record and does not send its key again; starting it again is a new purchase, with a new key, and its price is said again"
+ended_stays = "user-api says what was bought under this start's key has been ended, and refuses the key from now on: it may have been charged by the hour from its start until it was ended, one hour at the least, which the dashboard shows. erpc could not take the request off its record ({error}): the next run of the same command sends its key once more"
+
+[vps]
+none = "the account has no ERPC Worker {id}, and --server takes the id of one (a bare-metal server goes in with --host)"
+no_address = "ERPC Worker {id} has no address yet"
+not_key_only = "ERPC Worker {id} was not made key-only"
+bad_id = "{id} is not the id of an ERPC Worker"
+
+[plan]
+not_offered = "{id} is not a plan of {family} offered by the hour now"
+none = "no {family} plan is offered by the hour now"
+as_asked = "as asked"
+cheapest = "the cheapest"
+
+[buy]
+bad_region = "`{region}` is not a server region; there are {regions}"
+buying = "A new hourly {name}: product {product}, {how}, €{price} an hour, region {region} ({why})"
+region_asked = "as asked"
+region_nearest = "nearest by this machine's time zone"
+not_started = "user-api did not start it (HTTP {status}): {reason}"
+other_region_hint = "another --region may have stock; `erpc worker deploy --region <name>{scope}`"
+started = "ERPC Worker {id} started"
+
+[ready]
+waiting = "waiting for ERPC Worker {id} to be ready (up to five minutes)"
+failed = "ERPC Worker {id} did not get ready: {reason}"
+
+[end]
+not_hourly = "this environment's server is not an hourly ERPC Worker; nothing was ended"
+ending = "Ending hourly {kind} {id}"
+failed = "user-api did not end {kind} {id}: {answer}"
+no_hourly_list = "user-api's credit snapshot lists no hourly products; nothing was changed"
+
+[gone]
+looking = "ERPC Worker {id} is neither among the account's servers nor charged for: looking again for a little over a minute, in case it was only just bought"
+no_list = "user-api's answer about the account's ERPC Workers has no list in it, so whether ERPC Worker {id} is still on the account is not known"
+
+[line]
+no_status = "erpc knows no status of {kind} lines"
+no_list = "user-api's status of {kind} lines has no list in it; nothing was changed"
+no_region = "an Unlimited RPC is started in the server's ERPC region, and this server has none on record"
+no_region_hint = "deploy to an ERPC Worker (`--server <id>` or `--new-server`)"
+buying = "A new hourly {kind} line: {name} ({product}; {how}, €{price} an hour), for {ip}"
+not_started = "user-api did not start the {kind} line (HTTP {status}): {reason}"
+made_anyway = "user-api made line {id} anyway, and it is on record; it may be charged until `erpc worker delete --release-server{scope}` or the dashboard ends it"
+warned = "user-api warned: {warning}"
+started = "{kind} line {id} started"
+no_endpoint = "{kind} line {id} started, and user-api names no endpoint for it after a minute"
+no_endpoint_hint = "it is charged by the hour and on record: `erpc worker deploy{scope}` again takes it up once user-api lists it, `erpc worker delete --release-server{scope}` ends it"
+bad_id = "{id} is not a line id"
+let_in_failed = "could not let {ip} in to line {id}: {error}"
+let_in_hint = "deploy again to try once more; the line is charged meanwhile"
+not_listed = "not listed yet"
+wrong_ip = "{kind} line {id} lets in {allowed}, not this server's {ip}"
+lets_in = "line {id} lets in {ip}"
+lets_in_later = "line {id} lets in {ip} once its server is set up"
+suspended = "{kind} line {id} is suspended"
+suspended_hint = "the dashboard says why"
+waiting = "line {id} is {status} ({minutes} min so far)"
+waiting_for = "waiting for {kind} line {id} to become active"
+ending = "Ending hourly {kind} line {id}"
+end_failed = "user-api did not end {kind} line {id}: {answer}"
+udp_no_port = "a UDP Forwarding line sends to a UDP port of the server, and none was given"
+udp_no_region = "a UDP Forwarding line sends from an ERPC region, and this server has none on record"
+udp_no_region_hint = "deploy to an ERPC Worker (`--server <id>` or `--new-server`), or name the region with `--udp-region`"
+udp_bad_region = "`{region}` is not a {name} region; it sends from {regions}"
+udp_region_elsewhere = "{name} sends from {region}: `--udp-plan {product}` chooses it"
+buying_udp = "A new hourly UDP Forwarding line: {name} ({product}; {how}, €{price} an hour), sending to {ip}:{port} from {region}"
+udp_cancelled = "UDP Forwarding line {id} is cancelled"
+udp_cancelled_hint = "`--forget-line {id}` takes it off the record"
+udp_pointed = "line {id} is being pointed at {destination} from {region}"
+udp_point_failed = "could not point UDP Forwarding line {id} at {destination} from {region}: {error}"
+udp_point_hint = "deploy again to try once more; for a region (REGION_DOWN, or a code ending in REGION_UNAVAILABLE), --udp-region names another"
+udp_point_hint_end = "this refusal comes back the same however often it is tried (INVALID_DESTINATION, for one): the line is better ended"
+udp_error = "line {id} reports an error: {error}"
+udp_waiting_capacity = "line {id} is waiting for capacity: {error}"
+udp_refused = "{name}: {error}"
+udp_not_startable = "{error}; this deploy started nothing"
+udp_not_started = "{error}; no UDP Forwarding line was started"
+udp_other_product = "UDP Forwarding line {id} on record is {name}, and --udp-plan {plan} is {asked}: a line keeps its product"
+udp_other_product_hint = "to keep line {id}, deploy without --udp-plan: `erpc worker deploy{scope} --udp`; for the other product, end it (`erpc ai`, or the dashboard), then `erpc worker deploy{scope} --forget-line {id} --udp --udp-plan {plan}`"
+udp_not_startable_hint = "signing in again does not change this: it is user-api's answer for this route. The dashboard starts and points UDP Forwarding lines, and `--grpc`, `--shreds` and `--unlimited` are not affected"
+udp_taken_up = "taking up UDP Forwarding line {id}; nothing new was started"
+udp_bad_source = "user-api names `{source}` as an address UDP Forwarding line {id} sends from, and that is not an IPv4 address; nothing was opened for it"
+
+[line.not_active]
+one = "{kind} line {id} did not become active in {n} minute (it is {last})"
+other = "{kind} line {id} did not become active in {n} minutes (it is {last})"
+
+[adopt]
+title = "Take up {name} line {id}, started before and pointed at no server"
+charged = "Charged"
+charged_already = "by the hour already; taking it up starts nothing new"
+sends_to = "Sends to"
+destination = "{destination} from {region}"
+otherwise = "Otherwise"
+a_second = "a new line is asked about next; say no here if another app's deploy started this one"
+not_under_yes = "the account has {name} line {id}, started before and pointed at no server, and --yes does not decide whether this deploy takes it up: it may be another app's"
+not_under_yes_hint = "run this deploy at a terminal without --yes: it asks whether to take line {id} up (it is then pointed at this server, and nothing is bought for it) and, if not, whether to start a new one beside it. This stop is only for a line pointed at no server: if line {id} belongs elsewhere, point it there (`erpc ai`, or the dashboard). Or deploy without --udp, which starts no UDP Forwarding line"
+
+[worker]
+bare = "ERPC Worker"
+bare_id = "ERPC Worker {id}"
+named = "ERPC Worker ({spec})"
+named_id = "ERPC Worker {id} ({spec})"
+cores = "{cores} vCPU"
+memory = "{memory} GB memory"
+disk_nvme = "{disk} GB NVMe"
+disk_ssd = "{disk} GB SSD"
+disk = "{disk} GB disk"
+sep = ", "

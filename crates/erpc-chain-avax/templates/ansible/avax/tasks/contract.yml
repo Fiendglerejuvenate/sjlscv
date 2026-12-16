@@ -1,0 +1,9 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+---
+- name: Authenticate protected immutable scope before mutation
+  ansible.builtin.command:
+    argv: [/usr/bin/python3, -I, "{{ avax_jinja }}/control.py"]
+    stdin: "{{ {'action': ('check-initial' if avax_allow_new_contract | default(false) | bool else 'check'), 'contract': avax_contract_value} | to_json }}"
+  changed_when: false

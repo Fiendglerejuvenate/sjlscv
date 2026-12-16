@@ -1,0 +1,182 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+unlocking = "ワーカーはロックされています。鍵とシークレットを渡します"
+line_label = "{kind} 回線 {id}"
+its_server = "そのサーバー"
+must_keep = "{host} から削除できず（{error}）、まだそこで動いている可能性があります"
+backup_not_revoked = "バックアップのアクセスキーを取り消せていません（{why}）。サーバーからのアクセスがまだ可能です"
+
+[forget_prompt]
+other = "{lines} も終了せずに記録から外します"
+
+[target]
+none_in_vault = "env.{env} はサーバー情報を 1Password の保管庫 {vault} に保管する設定ですが、まだ登録されていません。`{command}` で設定できます"
+no_host = "env.{env} にはまだホストがありません。`{command}` で設定できます"
+no_host_key = "env.{env} には固定されたホスト鍵がありません"
+
+[agent]
+unreachable = "サーバーのエージェントに問い合わせられませんでした：{error}"
+unreadable = "サーバーのエージェントが erpc の読めない応答を返しました：{answer}"
+refused = "サーバーのエージェントが拒否しました"
+port_taken = "1 台のサーバーで 2 つのプログラムが同じポート {port} を待ち受けることはできません。erpc.toml でこのアプリ専用のポートに変えてください：[run] の `port` とヘルスチェックの URL、そして [vars] でアプリがポートを読む設定 (テンプレートでは API_PORT) です。その後、もう一度デプロイしてください。"
+
+[describe]
+unknown = "不明"
+release = "リリース {release}"
+pid = "pid {pid}"
+up = "稼働 {time}"
+last_exit = "前回の終了：{exit}"
+
+[describe.restarts]
+other = "再起動 {n} 回"
+
+[status]
+title = "{host} 上の {worker}：{agent}"
+no_answer = "エージェントが応答しませんでした：{error}"
+none = "なし"
+
+[status.releases]
+other = "現在 {current}、前回 {previous}、保持しているリリース {n} 件"
+
+[start]
+start_prompt = "サーバー上で {id} を起動します"
+restart_prompt = "サーバー上で {id} を再起動します"
+refused = "何も起動していません"
+restart_refused = "何も再起動していません"
+
+[stop]
+refused = "何も停止していません"
+stopped = "{id} を停止しました"
+locked = "{id} を停止しました。鍵とシークレットはサーバーのメモリから消去されています"
+
+[rollback]
+refused = "何もロールバックしていません"
+done = "{id} は再び {release} で動いています"
+done_was = "{id} は再び {release} で動いています（以前は {previous}）"
+
+[releases]
+current = "現在"
+previous = "前回"
+dirty = "（未コミットの変更あり）"
+none = "サーバーにはまだリリースがありません。"
+
+[delete]
+refused = "何も削除していません"
+pin_left = "終了したサーバーのホスト鍵が、erpc の設定の隣にある vps_hosts.json に固定されたまま残っている可能性があります：{error}。そのアドレスの新しいサーバーにログインする前に、その項目を削除してください"
+pin_left_at = "終了したサーバーのホスト鍵が、erpc の設定の隣にある vps_hosts.json に固定されたまま残っている可能性があります：{error}。{host} の新しいサーバーにログインする前に、{host} の項目を削除してください"
+server_shared = "このマシンのアプリ一覧では、このサーバーはこのアプリだけのものではありません：{others}。ほかのアプリや環境が載っている、または載っている可能性のあるサーバーは、`--yes` では終了しません。何も削除していません"
+server_shared_hint = "端末で `--yes` を付けずに自分で `{delete}` を実行してください。終了の前にそれぞれ確認します"
+server_unknown = "{name}（サーバーを読み取れませんでした）"
+missing_ask = "{kind} {id} を終了せずに記録から外して、進めますか？サインイン中のアカウント（{account}）にないため、終了済みか、別のアカウントのものです"
+missing_needs_person = "{kind} {id} はサインイン中のアカウント（{account}）にありません。終了済みか、別のアカウントのものです。記録から外してよいかは、端末の前にいる人しか答えられません。何もしていません"
+missing_needs_person_hint = "同じコマンドを、端末でご自身で `--json` を付けずに実行してください。`--yes` はこの質問には答えません"
+server_in_account = "{name}（ERPC のアカウントに保管されていて、この一覧ではどのサーバーにあるか分かりません）"
+not_removed = "サーバーから削除できませんでした（{error}）"
+not_removed_ending = "サーバーから削除できませんでした（{error}）。それでもサーバーを終了します"
+nothing_removed = "何も削除していません。{hint}"
+start_unanswered = "以前の {what} の開始に応答がなく、それを示すものはこの記録だけです。成立して課金されている可能性がありますが、削除するとこの記録も消えます。動いているかどうかはダッシュボードで確認できます"
+removed = "{id} をサーバーから削除しました。"
+skipped = "[env.{env}] を記録から外しました。指定どおり {host} には接続していません。ワーカーがまだそこで動いていれば、動き続けます。"
+forgotten = "[env.{env}] を削除しました。"
+still_in_toml = "[env.{env}] はまだ erpc.toml に残っています：{error}"
+waf_left = "WAF をサーバーから削除できませんでした（{error}）。ポートは閉じていますが、ユニット {unit} はサーバー上で削除するまで残ります"
+no_env_to_compare = "erpc.toml に、このマシンの一覧と比べる環境 {env} がありません。何も送っていません"
+server_shared_unread_hint = "端末で `--yes` を付けずに自分で `{delete}` を実行してください。終了の前にそれぞれ確認します。読めなかった erpc.toml や 1Password のアイテムを直す手もあります"
+
+[delete_prompt]
+forget_unreached = "指定どおり {host} に接続せずに [env.{env}] を記録から外します。{id} はサーバーから削除されません"
+remove = "{host} から {id} を削除します：ユニット、リリース、状態"
+never_reached = "[env.{env}] を記録から外します（サーバーには一度も接続していません）"
+no_server = "[env.{env}] を記録から外します（記録にサーバーはありません）"
+then_missing = "。その後、{kind} {id} を終了せずに記録から外します：サインイン中のアカウント（{account}）にないため、終了済みか、別のアカウントのものです"
+then_lines_missing = "。その後、データ回線を終了し、{kind} {id} を終了せずに記録から外します：サインイン中のアカウント（{account}）にないため、終了済みか、別のアカウントのものです"
+then_server = "。その後、時間課金のサーバーを終了します"
+then_lines_and_server = "。その後、データ回線と時間課金のサーバーを終了します"
+then_lines = "。その後、データ回線を終了します（記録に時間課金のサーバーはありません）"
+no_server_to_end = "（終了する時間課金のサーバーは記録にありません）"
+keeps_charging = "。時間課金の {items} はこの操作では終了しません。稼働中のものは課金が続きます（`--release-server` を付けると終了します）"
+forget_missing = "。{kind} {id} は終了せずに記録から外します：サインイン中のアカウント（{account}）にないため、終了済みか、別のアカウントのものです"
+
+[unreached]
+message = "サーバー {host}{vps} に接続できませんでした。終了済みか、停止している可能性があります"
+which = "（ERPC Worker {id}）"
+plain = "サーバーにもう接続できず、ワーカーもそこで動いていない場合は、`{command}` でサーバーに接続せずに記録から外せます"
+charged = "サーバーにもう接続できず、ワーカーもそこで動いていない場合は、`{command}` でサーバーに接続せずに記録から外し、時間課金のものを終了できます"
+backup = "。`{command}` を実行すると、サーバーが応答するかどうかにかかわらず、バックアップキーをすぐに取り消します"
+
+[refuse]
+plain = "{kind} {id} は記録にありますが、一度も接続していません。何も削除していません"
+hourly = "{kind} {id} は記録にありますが、一度も接続しておらず、時間単位で課金されています。何も削除していません"
+hint = "`{deploy}` で接続するか、`{delete}` でデータ回線ごと終了してください"
+forget_hint = "。erpc の外で終了済みなら、サインイン中のアカウントにないことが確認できれば `{forget}` で記録から外せます"
+forget_there = "{kind} {id} は記録にありますが、一度も接続しておらず、サインイン中のアカウントにまだあり、時間単位で課金されています。何も削除していません"
+forget_there_hint = "`{delete}` でデータ回線ごと終了してください。終了した直後なら、ダッシュボードで終了が表示されてから同じコマンドをもう一度実行してください"
+forget_unknown = "{kind} {id} は記録にありますが、一度も接続しておらず、記録上は時間単位で課金されています。サインイン中のアカウントにまだあるかを確認できませんでした。何も削除していません"
+forget_unknown_hint = "`erpc login` でサインインしてもう一度実行してください。アカウントにないことが確認できれば `--forget` で記録から外せます。`{delete}` はデータ回線ごと終了し、アカウントにない場合は終了せずに記録から外します"
+
+[still_charged]
+server = "{kind} {id} はまだ動いていて時間単位で課金されていますが、erpc の記録からは外れました。ダッシュボードで終了してください"
+line_hourly = "データ回線 {ids} はまだ動いていて時間単位で課金されていますが、erpc の記録からは外れました。ダッシュボードで終了してください"
+line_not_hourly = "データ回線 {ids} はまだ動いています（時間課金ではありません）が、erpc の記録からは外れました。ダッシュボードで終了してください"
+
+[released]
+lines = "データ回線を終了しました。"
+dropped = "{line} はアカウントの課金対象ではなかったため、記録から外します。"
+server = "時間課金のサーバーを終了しました。"
+server_gone = "{kind} {id} はサインイン中のアカウント（{account}）にないため、終了せずに記録から外しました。"
+no_server = "終了する時間課金の ERPC Worker は記録にありませんでした。"
+kept = "{line} は時間課金ではないため、erpc は終了していません。ダッシュボードで終了するまで動き続けます"
+
+[release]
+lines_failed = "データ回線：{error}"
+server_failed = "サーバー：{error}"
+
+[partly]
+removed = "ワーカーはサーバーから削除しましたが、完了していないものがあります：{problems}"
+no_host = "ワーカーを削除するサーバーは記録になく、完了していないものがあります：{problems}"
+skipped = "指定どおりワーカーのサーバーには接続しておらず、完了していないものがあります：{problems}"
+not_removed = "ワーカーはサーバーから削除されておらず、完了していないものがあります：{problems}"
+not_kept = "完了していないものを記録に残せませんでした（{error}）。ダッシュボードで終了してください"
+
+[retry]
+again = "完了していないものは記録に残っています。`{command}` をもう一度実行してください"
+backup = "。バックアップキーは `erpc storage keys revoke <n>` でも取り消せます。"
+server = "。サーバーはダッシュボードからも終了できます"
+lines = "。erpc の外で終了した回線は `--forget-line <id>` で記録から外せます。まだ動いている回線はダッシュボードで終了してください"
+forget = "。サーバーにもう接続できず、ワーカーもそこで動いていない場合は、`--forget` でサーバーに接続せずに記録から外せます"
+
+[hourly]
+server = "{kind} {id}"
+line = "{kind} 回線 {id}"
+still_charged = "{items}：終了するまで時間課金が続きます。`erpc worker delete --release-server{scope}` で終了できます。1 時間あたりの料金は `erpc ai`（クレジット残高）かダッシュボードで確認できます"
+
+[charges]
+title = "時間課金（ERPC クレジットから）："
+price = "1 時間あたり €{price}"
+unpriced = "課金中です（料金は示されていません）"
+not_listed = "現在、アカウントの課金一覧にありません"
+not_looked_up = "照会していません：記録上の ID が数値ではありません"
+total = "合計"
+credit_alone = "アカウントのクレジットは €{balance} です。"
+credit_idle = "アカウントのクレジットは €{balance} で、時間課金による消費はありません。"
+credit_rate = "アカウントのクレジットは €{balance}、稼働中のものすべてで 1 時間あたり €{burn} を消費しています。"
+end = "`erpc worker delete --release-server{scope}` で、このアプリの課金対象を終了します。"
+behind = "アカウントの課金一覧は開始から最大 1 分ほど遅れるため、開始したばかりのものはまだ載っていないことがあります。"
+forget_line = "ほかの場所で終了した回線は、`erpc worker deploy --forget-line <ID>{scope}` で外すまで記録に残ります。"
+
+[charges.credit]
+other = "アカウントのクレジットは €{balance}、稼働中のものすべてで 1 時間あたり €{burn} を消費しています：あと約 {n} 時間です。"
+
+[api]
+bad_method = "{method} はここで使えるメソッドではありません。GET、POST、PUT、DELETE のいずれかです"
+bad_path = "{path} はパスではありません。/ で始まり、空白・引用符・制御文字を含まないものを指定してください"
+no_port = "erpc.toml に run.port がないため、アプリの API に届く先がありません"
+no_token = "アプリが要求を拒否しました。[secrets] に送るべき API_TOKEN がありません：`erpc worker secret put API_TOKEN{dir_scope}`"
+failed = "要求が通りませんでした：{why}\n{body}"
+no_trades = "このアプリには取引の API がありません。{path} がありません（HTTP 404）"
+no_trades_hint = "pump.fun ボットのテンプレートから作ったアプリにはあります（`erpc worker init --template pumpfun-bot` または `hft`）。HelloWorld にはありません。アプリ自身の API には `erpc worker api{scope} <PATH>` で問い合わせます"
+
+[positions]
+warning = "このアプリは鍵で取引しています。止まっている間は保有しているものは売られず、ポジションは待ったままです。README のとおり先に手仕舞いしてください。pumpfun ボットなら `erpc worker api{scope} /api/trade/start?mode=sell_only -X POST` のあと、`erpc worker api{scope} /api/trade/status` で active_positions が 0 になるまで待ちます"

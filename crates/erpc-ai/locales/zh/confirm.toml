@@ -1,0 +1,142 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+# 工具付款、结束或更改内容之前 erpc ai 显示的确认。用户读后回答是或否，
+# 所以付多少钱、哪些无法撤销、授予了什么访问权限，都要和英文一样说清楚。
+
+[label]
+actions = "操作"
+data = "你的数据"
+privacy = "隐私政策"
+product = "产品"
+price = "价格"
+setting = "设置"
+credit = "积分余额"
+lasts = "可用时长"
+price_now = "当前价格"
+address = "地址"
+vault = "保险库"
+why = "原因"
+key = "密钥"
+credits = "积分"
+subtotal = "小计"
+vat = "增值税"
+total = "合计"
+from = "付款方"
+to = "收款方"
+network = "网络"
+valid_until = "报价有效期至"
+server = "服务器"
+host_key = "主机密钥"
+your_key = "你的密钥"
+changes = "变更"
+allowed = "允许的地址"
+yours_now = "你当前的地址"
+safety = "安全措施"
+note = "注意"
+script = "Shell 脚本"
+command = "命令"
+folder = "目录"
+ends = "期限"
+sends_to = "发送到"
+points_now = "当前"
+charged = "计费"
+account = "X 账号"
+permissions = "权限"
+post = "帖子内容"
+reply_to = "回复目标"
+quote_post = "引用帖子"
+post_id = "帖子 ID"
+estimated_tokens = "预计消耗"
+region = "区域"
+runs_for = "运行时长"
+at_most = "费用上限"
+ends_at = "结束时间"
+
+[start]
+title = "以按小时计费方式开通 {product}？在终止之前会一直计费。"
+price = "每小时 {hourly}（每天 {daily}），从 ERPC 积分扣除"
+lasts = "按全部服务运行时每小时 {rate} 计算，约可用 {hours} 小时"
+
+[end]
+title = "终止 {product}？它将停止运行并停止计费；此操作无法撤销。"
+price = "每小时 {hourly}"
+
+[wallet]
+found_title = "使用 1Password 中已有的 ERPC 钱包？"
+new_title = "新建一个用于购买 ERPC 积分的 Base 钱包？"
+vault = "1Password 保险库 {vault}"
+ai_may_pay = "可以请求用它付款；每次付款仍需你确认"
+ai_may_not = "不可使用"
+one_wallet = "erpc 只保留一个钱包，让你的 EURC 集中在一处"
+key = "在本机生成，仅保存在 1Password 中（绝不写入磁盘）"
+
+[top_up]
+vat = "{amount} EURC（税率 {rate}）"
+to = "{to}（ERPC 资金库）"
+network = "Base，EURC；Gas 费由 ERPC 承担"
+
+[top_up.title]
+other = "从你的钱包支付 {total} EURC，购买 {n} ERPC 积分？"
+
+[secure]
+title = "代你登录 {ip}，添加你的密钥并关闭密码登录？"
+changes = "添加你的密钥；永久关闭密码登录；如果 sudo 需要密码，将为登录用户配置免密码 sudo"
+
+[ssh_open]
+title = "重新允许所有地址通过 SSH 连接 {ip}？"
+
+[ssh_only]
+title = "只允许以下地址通过 SSH 连接 {ip}？"
+safety = "除非 erpc 在 {seconds} 秒内重新登录成功，否则会自动撤销"
+note = "如果你的地址发生变化，在重新允许之前 SSH 连接将被拒绝"
+
+[command]
+title = "在本机运行命令"
+
+[every_command]
+title = "在 erpc ai 退出之前允许所有命令吗？命令和 shell 脚本都将在本机直接运行，不再询问。"
+ends = "直到 erpc ai 退出，或开始新对话（/new 或 /clear）"
+note = "命令的输出会交给 ERPC AI，运行前也不再询问：命令可能会打印密钥文件或密码"
+
+[udp]
+title = "将 {name} 线路 {id} 指向 {destination}？"
+to = "{destination}（从 {region} 发送）"
+nowhere = "尚未指向任何服务器"
+charged_already = "无论是否指向服务器，已在按小时计费；此操作只改变发送目标，不改变费用"
+firewall = "erpc 不会更改防火墙：服务器需要允许该线路的发送地址接入 UDP 端口 {port}"
+
+[x]
+link_title = "要将 X 账户关联到你的 ERPC 账户吗？"
+link_permissions = "读取帖子和个人资料、发布和删除帖子、点赞和转帖、关注和取消关注账户，并在你解除关联前保持关联（不含私信权限）"
+link_actions = "ERPC AI 会在不逐次询问的情况下读取此账户在 X 上能看到的帖子和个人资料，包括它自己的受保护帖子，但不包括他人的受保护帖子；发帖（包括回复和引用）、删帖（删除的帖子无法恢复）、点赞、取消点赞、转帖和取消转帖，只会在你于此处逐一确认后执行"
+link_note = "将打开浏览器前往 X 授权"
+link_data = "ERPC AI 在 X 上读取的内容会进入对话，ERPC 会将对话发送给其 AI 模型提供方。在你解除关联前，ERPC 会加密保存此账户的 X 授权；向 ERPC AI 提出即可解除关联，解除会删除 ERPC 保存的授权并立即停止所有操作，随后 ERPC 会请求 X 撤销该授权。无论是否关联，x_search 的问题都会发送给 xAI"
+link_privacy = "https://erpc.global/zh/legal/privacy-policy/"
+default_title = "将 @{username} 设为读取时默认使用的已关联 X 账号？"
+unlink_title = "要解除 X 账户 @{username} 与你的 ERPC 账户的关联，并请求 X 撤销其授权吗？"
+create_post_title = "以 @{username} 身份发布这条 X 帖子？"
+delete_post_title = "以 @{username} 身份删除 X 帖子 {post_id}？此操作无法撤销。"
+like_post_title = "以 @{username} 身份点赞 X 帖子 {post_id}？"
+unlike_post_title = "以 @{username} 身份取消点赞 X 帖子 {post_id}？"
+repost_post_title = "以 @{username} 身份转帖 X 帖子 {post_id}？"
+unrepost_post_title = "以 @{username} 身份取消转帖 X 帖子 {post_id}？"
+tokens_plain = "{tokens} ERPC AI Token"
+tokens_url = "{tokens} ERPC AI Token（含 URL/域名计费项）"
+tokens_plain_or_url = "{tokens} ERPC AI Token；若 user-api 在帖子中发现链接或域名，则为 {url_tokens}"
+
+[gpu]
+start_title = "开通 {product}，运行 {time}？在结束之前按小时计费。"
+price = "每小时 {hourly}，从 ERPC 积分扣除；从就绪时起计费，已开始的一小时按整小时计"
+runs_for = "{time}，到时自动结束"
+at_most = "{budget}；按小时提前扣费，若下一小时会使费用超过该金额，则在此之前结束"
+spot = "Spot：随时可能被停止，停止后不会恢复"
+disk = "结束时磁盘会被删除：请先把需要的内容复制出来"
+end_hour = "已开始的一小时已扣费，不予退还；仍在准备中的 GPU 尚未扣费"
+hours = "{h} 小时"
+minutes = "{m} 分钟"
+hours_minutes = "{h} 小时 {m} 分钟"
+extend_title = "为 {product} 增加 {time}？增加的时间同样计费。"
+ends_now = "当前为 {at}；时间将加在此之后"
+budget_raised = "{to}（当前为 {from}）"

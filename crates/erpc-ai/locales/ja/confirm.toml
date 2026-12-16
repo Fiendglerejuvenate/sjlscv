@@ -1,0 +1,143 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+# ツールが支払い・終了・変更を行う前に erpc ai が表示する確認。読んだ人が
+# はい・いいえで答えるため、支払うもの、元に戻せないこと、許可するアクセスを
+# 英語と同じくはっきり伝えること。
+
+[label]
+actions = "操作"
+data = "データ"
+privacy = "プライバシーポリシー"
+product = "商品"
+price = "料金"
+setting = "設定"
+credit = "クレジット残高"
+lasts = "残高で使える時間"
+price_now = "現在の料金"
+address = "アドレス"
+vault = "保管庫"
+why = "理由"
+key = "鍵"
+credits = "クレジット"
+subtotal = "小計"
+vat = "VAT"
+total = "合計"
+from = "支払元"
+to = "支払先"
+network = "ネットワーク"
+valid_until = "見積もり期限"
+server = "サーバー"
+host_key = "ホスト鍵"
+your_key = "あなたの鍵"
+changes = "変更"
+allowed = "許可するアドレス"
+yours_now = "現在のアドレス"
+safety = "安全策"
+note = "注意"
+script = "シェルスクリプト"
+command = "コマンド"
+folder = "フォルダ"
+ends = "期間"
+sends_to = "送信先"
+points_now = "現在"
+charged = "課金"
+account = "X アカウント"
+permissions = "権限"
+post = "投稿内容"
+reply_to = "返信先"
+quote_post = "引用元"
+post_id = "ポスト ID"
+estimated_tokens = "消費トークン目安"
+region = "リージョン"
+runs_for = "稼働時間"
+at_most = "上限額"
+ends_at = "終了予定"
+
+[start]
+title = "{product} を時間課金で開始しますか？終了するまで課金されます。"
+price = "1 時間あたり {hourly}（1 日 {daily}）、ERPC クレジットから支払い"
+lasts = "すべて稼働したまま 1 時間あたり {rate} の場合、約 {hours} 時間"
+
+[end]
+title = "{product} を終了しますか？停止し、課金も止まります。この操作は元に戻せません。"
+price = "1 時間あたり {hourly}"
+
+[wallet]
+found_title = "1Password にある ERPC ウォレットを使いますか？"
+new_title = "ERPC クレジット購入用の Base ウォレットを新しく作りますか？"
+vault = "1Password の保管庫 {vault}"
+ai_may_pay = "ここからの支払いを求めることがあります。支払いのたびに必ずあなたに確認します"
+ai_may_not = "使用できません"
+one_wallet = "erpc はウォレットを 1 つだけ持つため、EURC が 1 か所にまとまります"
+key = "このマシンで作成し、1Password にだけ保管します（ディスクには保存しません）"
+
+[top_up]
+vat = "{amount} EURC（税率 {rate}）"
+to = "{to}（ERPC トレジャリー）"
+network = "Base、EURC。ガス代は ERPC が負担"
+
+[top_up.title]
+other = "{n} ERPC クレジットを {total} EURC でウォレットから購入しますか？"
+
+[secure]
+title = "あなたの代わりに {ip} にログインし、あなたの鍵を登録してパスワードログインを無効にしますか？"
+changes = "あなたの鍵を登録します。パスワードログインは恒久的に無効になります。sudo がパスワードを求める場合は、ログインユーザーがパスワードなしで sudo できるようにします"
+
+[ssh_open]
+title = "{ip} への SSH を、再びすべてのアドレスから許可しますか？"
+
+[ssh_only]
+title = "{ip} への SSH を、次のアドレスからのみ許可しますか？"
+safety = "{seconds} 秒以内に erpc が再接続できなければ、自動で元に戻ります"
+note = "あなたのアドレスが変わると、許可し直すまで SSH は拒否されます"
+
+[command]
+title = "このコンピューターでコマンドを実行"
+
+[every_command]
+title = "erpc ai を終了するまで、すべてのコマンドを許可しますか？コマンドもシェルスクリプトも、確認せずにこのコンピューターで実行されます。"
+ends = "erpc ai を終了するか、新しい会話を始めるまで（/new または /clear）"
+note = "コマンドの出力は ERPC AI に渡され、実行前の確認もありません。鍵ファイルやパスワードを表示するコマンドも実行される可能性があります"
+
+[udp]
+title = "{name} 回線 {id} の送信先を {destination} にしますか？"
+to = "{destination}（送信元は {region}）"
+nowhere = "まだどのサーバーにも設定されていません"
+charged_already = "送信先の有無にかかわらず、すでに時間単位で課金されています。変わるのは送信先で、料金は変わりません"
+firewall = "erpc はファイアウォールを変更しません。サーバー側で、この回線の送信元アドレスから UDP ポート {port} への接続を許可する必要があります"
+
+[x]
+link_title = "X アカウントを ERPC アカウントに連携しますか？"
+link_permissions = "ポストとプロフィールの読み取り、ポストの投稿・削除、いいね・リポスト、アカウントのフォロー・フォロー解除、連携を解除するまで使い続ける権限（ダイレクトメッセージ権限なし）"
+link_actions = "ERPC AI は、そのたびには確認せずに、このアカウントが X で見られるポストとプロフィールを読み取ります（このアカウントの非公開のポストは含みますが、他の人の非公開のポストは含みません）。投稿（返信・引用を含む）、削除（削除したポストは元に戻せません）、いいね・いいねの取り消し、リポスト・リポストの取り消しは、ここであなたが 1 件ずつ確認した後にだけ行います"
+link_note = "ブラウザを開いて X で認可します"
+link_data = "ERPC AI が X で読み取った内容は会話に入り、ERPC はその会話を AI モデル提供元に送信します。ERPC は、連携を解除するまで、このアカウントの X の認可を暗号化して保持します。解除は ERPC AI に頼めば行え、ERPC が持つ認可を消してすべての操作をすぐに止め、そのあと X 側にも失効を求めます。x_search の質問は、連携の有無にかかわらず xAI に送られます"
+link_privacy = "https://erpc.global/ja/legal/privacy-policy/"
+default_title = "@{username} を読み取り時の既定の連携 X アカウントにしますか？"
+unlink_title = "X アカウント @{username} を ERPC アカウントから連携解除し、X に認可の失効を求めますか？"
+create_post_title = "@{username} としてこの X ポストを投稿しますか？"
+delete_post_title = "@{username} として X ポスト {post_id} を削除しますか？この操作は元に戻せません。"
+like_post_title = "@{username} として X ポスト {post_id} にいいねしますか？"
+unlike_post_title = "@{username} として X ポスト {post_id} のいいねを解除しますか？"
+repost_post_title = "@{username} として X ポスト {post_id} をリポストしますか？"
+unrepost_post_title = "@{username} として X ポスト {post_id} のリポストを取り消しますか？"
+tokens_plain = "{tokens} ERPC AI トークン"
+tokens_url = "{tokens} ERPC AI トークン（URL・ドメイン加算込み）"
+tokens_plain_or_url = "{tokens} ERPC AI トークン。user-api がポストにリンクかドメインを見つけた場合は {url_tokens}"
+
+[gpu]
+start_title = "{product} を {time} 開始しますか？終了するまで時間単位で課金されます。"
+price = "1 時間あたり {hourly}、ERPC クレジットから支払い。準備ができた時点から、始まった 1 時間は 1 時間分として課金されます"
+runs_for = "{time}。経過すると自動で終了します"
+at_most = "{budget}。1 時間ずつ前払いで、次の 1 時間を払うと合計がこの額を超える時は、その 1 時間が始まる前に終了します"
+spot = "Spot: 予告なく停止されることがあり、停止すると再開されません"
+disk = "終了するとディスクは削除されます。必要なものは先に外へコピーしてください"
+end_hour = "すでに始まっている 1 時間ぶんは課金済みで、返りません。準備中の GPU には、まだ課金されていません"
+hours = "{h} 時間"
+minutes = "{m} 分"
+hours_minutes = "{h} 時間 {m} 分"
+extend_title = "{product} に {time} 追加しますか？追加した時間も課金されます。"
+ends_now = "現在は {at}。ここに時間が加わります"
+budget_raised = "{to}（現在は {from}）"

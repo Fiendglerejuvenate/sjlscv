@@ -1,0 +1,112 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "erpc"
+description = "ERPC command line: multi-chain node operations, account, AI assistant and credits for erpc.global"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords = ["erpc", "solana", "ethereum", "validator", "cli"]
+categories = ["command-line-utilities"]
+readme = "../../README.md"
+publish = true
+
+[[bin]]
+name = "erpc"
+path = "src/main.rs"
+
+[features]
+security-check-pilot = ["erpc-api/node-check-pilot", "erpc-ssh/node-check-pilot"]
+# Compatibility for builds of the earlier pilot.
+node-check-pilot = ["security-check-pilot"]
+
+[dependencies]
+erpc-chain-hyperliquid.workspace = true
+getrandom.workspace = true
+erpc-auth = { workspace = true }
+erpc-api = { workspace = true }
+tokio = { workspace = true }
+erpc-secret = { workspace = true }
+erpc-wallet.workspace = true
+erpc-x402.workspace = true
+clap_complete.workspace = true
+tokio-tungstenite.workspace = true
+# `string` for help headings in the language of the run (src/cli/i18n.rs).
+clap = { workspace = true, features = ["string"] }
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+# `password` for `erpc worker secret put`, which asks without echoing.
+dialoguer = { workspace = true, features = ["password"] }
+cliclack.workspace = true
+reqwest.workspace = true
+console = { version = "0.16", default-features = false }
+secrecy.workspace = true
+zeroize.workspace = true
+tempfile.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true
+futures-util = { workspace = true, features = ["sink"] }
+unicode-width.workspace = true
+erpc-ai.workspace = true
+erpc-skills.workspace = true
+erpc-chain.workspace = true
+erpc-chain-solana.workspace = true
+erpc-chain-solana-native.workspace = true
+base64.workspace = true
+erpc-chain-arc.workspace = true
+erpc-chain-eth.workspace = true
+erpc-chain-nitro.workspace = true
+erpc-chain-near.workspace = true
+
+erpc-chain-bsc.workspace = true
+erpc-chain-kaia.workspace = true
+erpc-chain-rollup.workspace = true
+include_dir.workspace = true
+base16ct.workspace = true
+sha2.workspace = true
+aws-lc-rs.workspace = true
+erpc-chain-avax.workspace = true
+erpc-chain-sui.workspace = true
+erpc-chain-tron.workspace = true
+erpc-chain-monad.workspace = true
+erpc-chain-polygon.workspace = true
+erpc-chain-bitcoin.workspace = true
+erpc-chain-op.workspace = true
+erpc-ops.workspace = true
+erpc-ssh.workspace = true
+erpc-core.workspace = true
+erpc-worker = { workspace = true, features = ["templates"] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+signal-hook.workspace = true
+# The terminal's echo, held off across the keystore's passphrase prompts
+# (src/cli/echo.rs).
+rustix = { workspace = true, features = ["std", "termios"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# A pseudoterminal, for the test of src/cli/echo.rs.
+rustix = { workspace = true, features = ["std", "termios", "pty"] }
+
+[dev-dependencies]
+# A paused clock, for the waits a test must see taken in full.
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
+
+# cargo-binstall: fetch prebuilt archives from GitHub Releases (cargo-dist layout).
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }{ archive-suffix }"
+bin-dir = "{ name }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"

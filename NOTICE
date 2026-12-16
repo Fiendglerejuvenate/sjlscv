@@ -1,0 +1,46 @@
+erpc-cli
+Copyright 2026 ELSOUL LABO B.V.
+
+This product includes software developed at ELSOUL LABO B.V. (https://elsoul.nl)
+for the ERPC service (https://erpc.global).
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The ERPC header image (docs/assets/erpc-header.jpg) is ELSOUL LABO B.V.'s
+brand material and is not licensed under the Apache License; its terms are
+in LICENSES/LicenseRef-ELSOUL-LABO-Brand.txt.
+
+The CycloneDX SBOM attached to every GitHub Release (erpc.cdx.xml) lists
+the crates erpc depends on in a Linux build, each with its version and the
+SPDX expression of its licence; it does not carry the licence texts. The
+release workflow makes it once per release, on its Linux runner, and a
+crate that only the macOS or Windows binary uses is not in it.
+THIRD_PARTY_NOTICES.md, in the repository, is a licence page made with
+cargo-about for erpc-cli 0.0.1: it is not kept current, and the binary
+archives do not carry it. A future version will also print the third-party
+components from the binary itself; no such command exists yet.
+
+The Security Check's collector (crates/erpc-ssh, built into the erpc binary)
+embeds the BIP-39 English word list, crates/erpc-ssh/src/bip39-english.txt,
+unchanged from bip-0039/english.txt in the bitcoin/bips repository, under
+the MIT License:
+
+Copyright (c) 2013 Marek Palatinus, Pavol Rusnak, Aaron Voisine, Sean Bowe
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

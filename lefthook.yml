@@ -1,0 +1,50 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Install with `lefthook install`. Requires gitleaks and cargo on PATH.
+# Never bypass these with `git commit --no-verify`; if a rule is wrong, change
+# the rule in the same commit. See docs/secret-exposure-response.md.
+
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      run: gitleaks protect --staged --redact --config .gitleaks.toml
+    # No {staged_files}: lefthook drops a name with a leading or trailing space
+    # before the command sees it. These gates list the paths themselves.
+    oss-hygiene:
+      run: scripts/check-oss-hygiene.sh --staged
+    endpoints:
+      run: scripts/check-endpoints.sh --staged
+    chain-imports:
+      glob: "crates/erpc/src/chains/**/*.rs"
+      run: scripts/check-chain-imports.sh
+    fmt:
+      glob: "*.rs"
+      run: cargo fmt --all -- --check
+
+pre-push:
+  parallel: true
+  commands:
+    gitleaks-history:
+      run: gitleaks git --redact --config .gitleaks.toml .
+    oss-hygiene-all:
+      run: scripts/check-oss-hygiene.sh
+    endpoints-all:
+      run: scripts/check-endpoints.sh
+    chain-imports:
+      run: scripts/check-chain-imports.sh
+    gate-self-tests:
+      run: scripts/tests/check-oss-hygiene.test.sh && scripts/tests/check-endpoints.test.sh && scripts/tests/check-chain-imports.test.sh && scripts/tests/build-manifest.test.sh && scripts/tests/release-wiring.test.sh && scripts/tests/check-security-check-archive.test.sh && scripts/tests/release-smoke-wiring.test.sh && scripts/tests/workflow-audit.test.sh && scripts/tests/installer-deploy.test.sh && scripts/tests/self-hosted-routing.test.sh && scripts/tests/ci-result.test.sh && scripts/tests/check-lockfile-age.test.sh && scripts/tests/ansible-harnesses.test.sh && scripts/tests/windows-unzip.test.sh && scripts/tests/run-parallel-tests.test.sh
+    installer-tests:
+      run: cd installer && npm test
+    maintenance-tests:
+      run: cd maintenance && npm test
+    federation-action-tests:
+      run: node --test --test-concurrency=1 '.github/actions/federation/test/*.test.mjs'
+    clippy:
+      run: cargo clippy --workspace --all-targets -- -D warnings
+    test:
+      # The fixtures refuse files that their group or others can write to.
+      run: umask 022 && cargo test --workspace

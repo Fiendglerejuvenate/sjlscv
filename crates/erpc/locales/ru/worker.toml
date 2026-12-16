@@ -1,0 +1,116 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+# Что говорит сам `erpc worker`: поиск приложения, check, init и list.
+
+account_facts_not_saved = "окружение {env} хранится в аккаунте ERPC: сведения о его сервере не записываются в erpc.toml"
+[chain]
+unknown = "у erpc worker есть шаблоны для {chains}"
+
+[env]
+none = "`erpc worker deploy{scope}` добавит окружение"
+
+[find]
+no_file = "{path} не существует"
+no_cwd = "не удалось прочитать текущий каталог: {error}"
+no_manifest = "в {dir} и выше нет {file}"
+no_app_here = "в этом каталоге нет приложения; `erpc worker init` создаст его"
+init_or_dir = "запустите `erpc worker init`, чтобы создать приложение, или укажите --dir <каталог приложения>"
+unknown = "erpc не знает приложения {name}"
+unknown_hint = "`erpc worker list` покажет известные приложения; для другого укажите --dir <каталог>"
+unreadable = "erpc знает {name}, но его erpc.toml сейчас не читается: {path}"
+ambiguous = "приложений с именем {name} больше одного: {dirs}"
+ambiguous_hint = "укажите нужное через --dir <каталог>"
+which = "Какое приложение? В этом каталоге и выше нет {file}"
+none_known = "в {dir} и выше нет {file}, и erpc пока не знает ни одного приложения на этой машине"
+none_known_hint = "запустите `erpc worker init`, чтобы создать приложение, или `erpc worker import`, чтобы взять уже имеющееся"
+none_readable = "в {dir} и выше нет {file}, и ни у одного приложения, которое erpc знает на этой машине, erpc.toml не читается"
+none_readable_hint = "запустите `erpc worker init`, чтобы создать приложение; `erpc worker list` покажет приложения, которые знает erpc"
+
+[manifest]
+fix = "исправьте {file} и запустите `erpc worker check{dir_scope}`"
+
+[check]
+ready = "Приложение {name} готово"
+deploy_needs = "перед развёртыванием с этой машины: {what}"
+no_pubkey = "(публичный ключ не задан)"
+no_server = "(сервера пока нет)"
+in_1password = "сведения о сервере хранятся в 1Password"
+in_account = "сведения о сервере хранятся в аккаунте ERPC"
+build = "{command}  → {bin} для {target}"
+prebuilt = "{prebuilt}, разворачивается как есть  → {bin} для {target}"
+prebuilt_drawn = "{prebuilt}, разворачивается как есть  → {bin}"
+no_wallet = "нет; `erpc worker key new{dir_scope}` создаст кошелёк"
+no_env = "пока нет; `erpc worker deploy{scope}` добавит окружение"
+env_in_1password = "{name}: сведения о сервере хранятся в 1Password (хранилище {vault})  служба {service}"
+env_in_account = "{name}: сведения о сервере хранятся в аккаунте ERPC  служба {service}"
+env = "{name}: {host}{resource}  служба {service}"
+hourly = ", почасовая оплата"
+keystore_missing = "{at} — это {reference}, а в хранилище ключей этой машины такой записи нет: она сохранена на другой машине. Сохраните значение заново на этой машине или перенесите сюда весь каталог хранилища ключей той машины вместе с его парольной фразой"
+keystore_unread = "{at} — это {reference}, а заглянуть в хранилище ключей этой машины не удалось: {error}"
+var_credential = "значение vars.{name} содержит учётные данные ({what}), а [vars] попадают на сервер и в репозиторий как записаны; сохраните его командой `erpc worker secret put {name}{dir_scope}` и уберите из [vars]"
+
+[check.problems]
+one = "{path}: {n} проблема"
+few = "{path}: {n} проблемы"
+many = "{path}: {n} проблем"
+
+[check.credential]
+url_userinfo = "URL с паролем или токеном перед именем хоста"
+private_key = "закрытый ключ"
+authorization = "значение заголовка Authorization: Bearer или Basic"
+jwt = "JSON Web Token"
+token = "токен сервиса (по его виду)"
+parameter = "ключ, токен или пароль в параметре"
+wallet_key = "ключ кошелька: 64 байта в base58 или числа из файла ключевой пары"
+phrase = "слова, похожие на мнемоническую фразу"
+url_path = "ключ в пути URL"
+
+[init]
+what = "Что создать"
+making = "Создание приложения {name} из шаблона {template}"
+at = "в {dir}"
+nothing_made = "Ничего не создано"
+done = "Готово"
+pick_another = "выберите другое --name или другой каталог через --into"
+funds = "Это приложение торгует реальными средствами, как только в его кошельке появляется SOL. Оно предоставляется без каких-либо гарантий; вносите только ту сумму, потерю которой можете себе позволить. Его ключ никогда не записывается в файл в открытом виде: `erpc worker key new{dir_scope}` хранит его в 1Password, в связке ключей или в зашифрованном хранилище ключей erpc."
+ready = "Ему не нужны ни ключ, ни секреты, ни линия данных: запустите его здесь, затем разверните. Цена нового почасового сервера показывается и подтверждается до запуска."
+unlisted = "`erpc worker list` не покажет его: {error}"
+bad_name = "`{name}` не может быть именем приложения: от 1 до 32 строчных латинских букв, цифр и одиночных дефисов, начиная с буквы"
+nothing_called = "для {chain} нельзя создать `{asked}`: выберите {kinds} или шаблон {ids}"
+or = "или"
+no_templates = "в этой сборке erpc нет шаблонов для {chain}"
+
+[init.made]
+one = "Приложение {name} создано из шаблона {template} ({n} файл)"
+few = "Приложение {name} создано из шаблона {template} ({n} файла)"
+many = "Приложение {name} создано из шаблона {template} ({n} файлов)"
+
+[init.made_in]
+one = "Приложение {name} создано из шаблона {template} в {dir} ({n} файл)."
+few = "Приложение {name} создано из шаблона {template} в {dir} ({n} файла)."
+many = "Приложение {name} создано из шаблона {template} в {dir} ({n} файлов)."
+
+[init.git]
+made = "Это новый git-репозиторий."
+skipped = "Git-репозиторий не создан ({why})."
+failed = "не удалось создать git-репозиторий: {why}"
+failed_drawn = "Не удалось создать git-репозиторий: {why}"
+not_installed = "git не установлен"
+inside = "каталог уже находится внутри git-репозитория"
+
+[list]
+none = "На этой машине пока нет приложений; `erpc worker init` создаст первое."
+none_drawn = "На этой машине пока нет приложений."
+not_deployed = "не развёрнуто"
+deployed = "развёрнуто: {envs}"
+gone = "(erpc.toml там больше нет)"
+gone_drawn = "{name}: в {dir} больше нет erpc.toml"
+pruned = "Убрано из списка приложений без erpc.toml: {count}"
+prune_hint = "`erpc worker list --prune` убирает из списка приложения, у которых больше нет erpc.toml; больше ничего не меняется"
+invalid = "(в erpc.toml есть проблемы; `erpc worker check{dir_scope}`)"
+invalid_drawn = "{name}: в erpc.toml есть проблемы"
+in_vault = "{name}  ·  окружение {env} в 1Password, приложения на этой машине нет (клонируйте приложение, чтобы продолжить с ним работу)"
+in_vault_heading = "В 1Password, но без приложения на этой машине (клонируйте приложение, чтобы продолжить с ним работу):"
+vault_unread = "(хранилище {vault}: {error})"

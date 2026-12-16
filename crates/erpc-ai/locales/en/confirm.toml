@@ -1,0 +1,143 @@
+# SPDX-FileCopyrightText: 2026 ELSOUL LABO B.V.
+# SPDX-License-Identifier: Apache-2.0
+
+# What erpc ai shows before a tool spends, ends or changes something: the
+# person reads it and says yes or no, so it must say as plainly as English
+# what is paid, what cannot be undone and what is given access.
+
+[label]
+actions = "Actions"
+data = "Your data"
+privacy = "Privacy policy"
+product = "Product"
+price = "Price"
+setting = "Setting"
+credit = "Credit"
+lasts = "Lasts"
+price_now = "Price now"
+address = "Address"
+vault = "Vault"
+why = "Why"
+key = "Key"
+credits = "Credits"
+subtotal = "Subtotal"
+vat = "VAT"
+total = "Total"
+from = "From"
+to = "To"
+network = "Network"
+valid_until = "Quote valid until"
+server = "Server"
+host_key = "Host key"
+your_key = "Your key"
+changes = "Changes"
+allowed = "Allowed"
+yours_now = "Yours now"
+safety = "Safety"
+note = "Note"
+script = "Shell script"
+command = "Command"
+folder = "Folder"
+ends = "Until"
+sends_to = "Sends to"
+points_now = "Now"
+charged = "Charged"
+account = "X account"
+permissions = "Permissions"
+post = "Post"
+reply_to = "Reply to"
+quote_post = "Quote post"
+post_id = "Post ID"
+estimated_tokens = "Estimated cost"
+region = "Region"
+runs_for = "Runs for"
+at_most = "At most"
+ends_at = "Ends"
+
+[start]
+title = "Start {product} hourly? It is charged until it is ended."
+price = "{hourly} per hour ({daily} a day), from ERPC Credit"
+lasts = "about {hours} hours at {rate} per hour with everything running"
+
+[end]
+title = "End {product}? It stops, and stops being charged; this cannot be undone."
+price = "{hourly} per hour"
+
+[wallet]
+found_title = "Use your ERPC wallet that is already in 1Password?"
+new_title = "Make a new Base wallet for buying ERPC Credit?"
+vault = "1Password vault {vault}"
+ai_may_pay = "may ask to pay from it; every payment still asks you"
+ai_may_not = "may not use it"
+one_wallet = "erpc keeps one wallet, so your EURC stays in one place"
+key = "made on this machine, kept only in 1Password (never on disk)"
+
+[top_up]
+vat = "{amount} EURC (rate {rate})"
+to = "{to} (ERPC treasury)"
+network = "Base, EURC; gas paid by ERPC"
+
+[top_up.title]
+one = "Buy {n} ERPC Credit for {total} EURC from your wallet?"
+other = "Buy {n} ERPC Credits for {total} EURC from your wallet?"
+
+[secure]
+title = "Log in to {ip} for you, add your key and turn password logins off?"
+changes = "your key is added; password logins are turned off for good; if sudo asks for a password, the login user gets sudo without one"
+
+[ssh_open]
+title = "Allow SSH to {ip} from every address again?"
+
+[ssh_only]
+title = "Allow SSH to {ip} from these addresses only?"
+safety = "undone by itself unless erpc gets back in within {seconds} s"
+note = "if your address changes, SSH is refused until it is allowed again"
+
+[command]
+title = "Run a command on this computer"
+
+[every_command]
+title = "Allow every command until erpc ai ends? Commands and shell scripts will run on this computer without asking."
+ends = "when erpc ai ends, or a new conversation is started (/new or /clear)"
+note = "what a command prints goes to ERPC AI, and nothing asks first: a command can print a key file or a password"
+
+[udp]
+title = "Point {name} line {id} at {destination}?"
+to = "{destination} from {region}"
+nowhere = "no server yet"
+charged_already = "by the hour already, pointed or not; this changes where it sends, not what it costs"
+firewall = "erpc changes no firewall: the server has to let in the addresses the line sends from on UDP port {port}"
+
+[x]
+link_title = "Link an X account to your ERPC account?"
+link_permissions = "read posts and profiles, publish and delete posts, like and repost, follow and unfollow accounts, and stay linked until you unlink it (no direct messages)"
+link_actions = "ERPC AI reads, without asking each time, the posts and profiles this account can see on X, its own protected posts included but not other people's; it posts (replies and quote posts too), deletes (a deleted post cannot be recovered), likes, unlikes, reposts and unreposts only after you confirm each one here"
+link_note = "opens your browser to authorize on X"
+link_data = "What ERPC AI reads on X goes into the conversation, which ERPC sends to its AI model provider. ERPC keeps this account's X authorization, encrypted, until you unlink it by asking ERPC AI; unlinking deletes ERPC's copy and stops every action at once, and ERPC then asks X to revoke it. x_search questions go to xAI, linked or not"
+link_privacy = "https://erpc.global/en/legal/privacy-policy/"
+default_title = "Make @{username} your default linked X account for reads?"
+unlink_title = "Unlink X account @{username} from your ERPC account and ask X to revoke its authorization?"
+create_post_title = "Publish this X post as @{username}?"
+delete_post_title = "Delete X post {post_id} as @{username}? This cannot be undone."
+like_post_title = "Like X post {post_id} as @{username}?"
+unlike_post_title = "Remove like on X post {post_id} as @{username}?"
+repost_post_title = "Repost X post {post_id} as @{username}?"
+unrepost_post_title = "Undo repost of X post {post_id} as @{username}?"
+tokens_plain = "{tokens} ERPC AI tokens"
+tokens_url = "{tokens} ERPC AI tokens (includes URL/domain entity fee)"
+tokens_plain_or_url = "{tokens} ERPC AI tokens, or {url_tokens} if user-api finds a link or domain in the post"
+
+[gpu]
+start_title = "Start {product} for {time}? It is charged by the hour until it ends."
+price = "{hourly} per hour, from ERPC Credit; an hour that has begun is charged whole, from when it is ready"
+runs_for = "{time}, then it ends by itself"
+at_most = "{budget}; paid an hour at a time in advance, and it ends before an hour that would take the cost over this"
+spot = "Spot: it can be stopped at any moment and does not come back"
+disk = "its disk is deleted when it ends: copy what you need off it first"
+end_hour = "an hour that has already begun is paid and is not given back; a GPU still being set up has not been charged"
+hours = "{h} h"
+minutes = "{m} min"
+hours_minutes = "{h} h {m} min"
+extend_title = "Add {time} to {product}? The added time is charged too."
+ends_now = "{at} now; the time is added to that"
+budget_raised = "{to} (it is {from} now)"
